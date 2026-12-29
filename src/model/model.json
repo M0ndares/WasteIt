@@ -1,23 +1,24 @@
 {
   "classes": [
+    "battery",
     "cardboard",
-    "metal",
-    "inorganic",
-    "plastic",
-    "paper",
     "glass",
-    "organic"
+    "metal",
+    "organic",
+    "other",
+    "paper",
+    "plastic"
   ],
   "image_size": 224,
   "stretch": false,
-  "encoder": "ResNet50V2",
-  "last_conv_layer": "post_relu",
+  "encoder": "EfficientNetB2",
+  "last_conv_layer": "top_activation",
   "dropout_rate": 0.5,
-  "hidden_neurons": 512,
+  "hidden_neurons": 256,
   "optimizer": "Adam",
   "init_learning_rate": 0.0001,
   "batch_size": 16,
-  "data_augmentation": true,
+  "data_augmentation": false,
   "cosine_annealing": false,
   "monitor_loss": false
 }

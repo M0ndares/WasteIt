@@ -12,8 +12,14 @@ CORS(app)
 
 IMG_SIZE = 224
 CLASS_NAMES = [
-    "cardboard", "metal", "inorganic", "plastic", 
-    "paper", "glass", "organic", "battery"
+    "battery",
+    "cardboard",
+    "glass",
+    "metal",
+    "organic",
+    "other",
+    "paper",
+    "plastic"
 ]
 
 # Inicialización de variables para TF Lite
