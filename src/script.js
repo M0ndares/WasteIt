@@ -75,6 +75,9 @@ navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } }).then(stre
                 .then(data => {
                     if(data.error) {
                         resultBox.innerText = "Error: " + data.error;
+                    } else if (data.class === 'none') {
+                        // El detector no encontró ningún objeto
+                        resultBox.innerText = "No se detectó ningún objeto";
                     } else {
                         // Mostramos el resultado actualizado
                         resultBox.innerHTML = `Detected as <span class="${data.class}">${data.class.toUpperCase()}</span> <br> <small>Confianza: ${data.confidence}</small>`;

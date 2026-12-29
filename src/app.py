@@ -1,6 +1,9 @@
 import os
+import base64
+import uuid
 import numpy as np
 import cv2
+import requests
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import threading
@@ -20,6 +23,29 @@ CLASS_NAMES = [
     "other",
     "paper",
     "plastic"
+]
+
+# SAM 3 (en Roboflow) busca estos objetos sin necesitar entrenamiento. Se activa al
+# definir ROBOFLOW_API_KEY en Render; sin ella se clasifica la foto completa.
+ROBOFLOW_API_KEY = os.environ.get('ROBOFLOW_API_KEY', '')
+DETECTOR_MIN_CONF = 0.5
+CROP_MARGIN = 0.08  # margen extra alrededor del objeto, en cada lado
+DETECTOR_PROMPTS = [  # en inglés, máximo 16
+    "battery",
+    "cardboard",
+    "glass bottle",
+    "glass jar",
+    "metal can",
+    "aluminum foil",
+    "food waste",
+    "fruit",
+    "paper",
+    "plastic bottle",
+    "plastic cup",
+    "plastic bag",
+    "plastic container",
+    "shoe",
+    "piece of trash"
 ]
 
 # Inicialización de variables para TF Lite
@@ -44,10 +70,65 @@ try:
 except Exception as e:
     load_error = str(e)
 
+def crop_object(img):
+    """Recorta el objeto más grande que encuentre SAM 3. Devuelve None si no hay ninguno."""
+    if not ROBOFLOW_API_KEY:
+        return img
+
+    try:
+        _, jpg = cv2.imencode('.jpg', img)
+        response = requests.post(
+            "https://serverless.roboflow.com/sam3/concept_segment",
+            headers={'Authorization': f'Bearer {ROBOFLOW_API_KEY}'},
+            json={
+                'id': str(uuid.uuid4()),
+                'image': {'type': 'base64', 'value': base64.b64encode(jpg.tobytes()).decode('ascii')},
+                'prompts': [{'type': 'text', 'text': text} for text in DETECTOR_PROMPTS],
+                'output_prob_thresh': DETECTOR_MIN_CONF,
+                'format': 'polygon'
+            },
+            timeout=20
+        )
+        response.raise_for_status()
+
+        # Cada objeto trae uno o más polígonos; los convertimos en una caja
+        boxes = []
+        for prompt_result in response.json()['prompt_results']:
+            for prediction in prompt_result['predictions']:
+                points = [point for polygon in prediction['masks'] for point in polygon]
+                if points:
+                    xs, ys = zip(*points)
+                    boxes.append((min(xs), min(ys), max(xs), max(ys)))
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        # Si SAM 3 falla, clasificamos la foto completa
+        status = getattr(getattr(e, 'response', None), 'status_code', None)
+        app.logger.warning("SAM 3 no disponible: %s (HTTP %s)", type(e).__name__, status)
+        return img
+
+    if not boxes:
+        return None
+
+    x1, y1, x2, y2 = max(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
+    margin_x = (x2 - x1) * CROP_MARGIN
+    margin_y = (y2 - y1) * CROP_MARGIN
+    h, w = img.shape[:2]
+    x1, x2 = max(int(x1 - margin_x), 0), min(int(x2 + margin_x), w)
+    y1, y2 = max(int(y1 - margin_y), 0), min(int(y2 + margin_y), h)
+    if x2 <= x1 or y2 <= y1:
+        return None
+    return img[y1:y2, x1:x2]
+
 def prepare_image(file_stream):
+    """Devuelve la matriz lista para el modelo, o None si no hay objeto en la foto."""
     file_bytes = np.frombuffer(file_stream.read(), np.uint8)
     img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
-    
+    if img is None:
+        raise ValueError("la imagen no es válida")
+
+    img = crop_object(img)
+    if img is None:
+        return None
+
     h, w = img.shape[:2]
     top, bottom, left, right = 0, 0, 0, 0
     if w >= h:
@@ -81,7 +162,9 @@ def predict():
     
     try:
         processed_img = prepare_image(file)
-        
+        if processed_img is None:
+            return jsonify({'class': 'none', 'confidence': None})
+
         # Flujo de ejecución seguro con hilos (Threading Lock) para TF Lite
         with lock:
             # 1. Colocar la imagen en la ranura de entrada del intérprete
