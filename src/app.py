@@ -28,24 +28,25 @@ CLASS_NAMES = [
 # SAM 3 (en Roboflow) busca estos objetos sin necesitar entrenamiento. Se activa al
 # definir ROBOFLOW_API_KEY en Render; sin ella se clasifica la foto completa.
 ROBOFLOW_API_KEY = os.environ.get('ROBOFLOW_API_KEY', '')
-DETECTOR_MIN_CONF = 0.5
+DETECTOR_MIN_CONF = 0.35
 CROP_MARGIN = 0.08  # margen extra alrededor del objeto, en cada lado
-DETECTOR_PROMPTS = [  # en inglés, máximo 16
+DETECTOR_PROMPTS = [  # en inglés, máximo 16. Sin "clothes": detectaría la ropa del usuario
     "battery",
     "cardboard",
-    "glass bottle",
-    "glass jar",
-    "metal can",
+    "bottle",
+    "jar",
+    "container",
+    "can",
     "aluminum foil",
-    "food waste",
-    "fruit",
+    "cup",
+    "food",
     "paper",
-    "plastic bottle",
-    "plastic cup",
     "plastic bag",
-    "plastic container",
+    "wrapper",
     "shoe",
-    "piece of trash"
+    "cutlery",
+    "phone",
+    "pen"
 ]
 
 # Inicialización de variables para TF Lite

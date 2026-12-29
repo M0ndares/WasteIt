@@ -1,4 +1,4 @@
-const interval = 3000;
+const interval = 5000;
 const timer = document.getElementById('timer');
 const video = document.getElementById('video');
 const canvas = document.getElementById('canvas');
