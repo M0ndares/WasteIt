@@ -11,7 +11,7 @@
 <body style="background-color: #ff751f;">
     <div id="anuncio">
         <h1>WasteIt: Garbage classifier</h1>
-        <img id="gestos" src="introduction.jpg"> 
+        <img id="gestos" src="introduction.jpg" alt="Los ocho materiales que reconoce WasteIt"> 
         <p>WasteIt accurately predicts cardboard, glass, paper, plastic, organic, battery, metal and inorganic materials using your webcam.</p>
         <button id="continuar" class="buttons">CONTINUAR</button>
     </div>
@@ -24,8 +24,8 @@
         <div id="result-box">Esperando cámara...</div>
         <div id="confidence-box"></div>
         <br>
-        <button id="pause-button" onclick="clicked(true)" class="buttons">⏸️</button>
-        <button id="reset-button" onclick="clicked(false)" class="buttons"">🔄</button>
+        <button id="pause-button" onclick="clicked(true)" class="buttons" aria-label="Pausar o continuar">⏸️</button>
+        <button id="reset-button" onclick="clicked(false)" class="buttons" aria-label="Borrar resultado">🔄</button>
     </div>
     <script src="script.js"></script>
 </body>

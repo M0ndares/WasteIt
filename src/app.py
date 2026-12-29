@@ -13,7 +13,6 @@ from tensorflow.lite.python.interpreter import Interpreter as tflite
 app = Flask(__name__)
 CORS(app)
 
-IMG_SIZE = 224
 CLASS_NAMES = [
     "battery",
     "cardboard",
@@ -53,6 +52,7 @@ DETECTOR_PROMPTS = [  # en inglés, máximo 16. Sin "clothes": detectaría la ro
 interpreter = None
 input_details = None
 output_details = None
+IMG_SIZE = None  # se lee del modelo, para poder cambiarlo sin tocar el código
 load_error = None
 lock = threading.Lock()
 
@@ -67,6 +67,7 @@ try:
     # Guardar las referencias de los túneles de entrada y salida de datos
     input_details = interpreter.get_input_details()
     output_details = interpreter.get_output_details()
+    IMG_SIZE = int(input_details[0]['shape'][1])
 
 except Exception as e:
     load_error = str(e)
@@ -146,7 +147,7 @@ def prepare_image(file_stream):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
     img = img.astype('float32')
     
-    # Importante: Como la normalización de ResNet ya se grabó dentro del .tflite,
+    # Importante: Como la normalización ya se grabó dentro del .tflite,
     # solo pasamos la matriz limpia (0-255).
     return np.expand_dims(img, axis=0)
 
