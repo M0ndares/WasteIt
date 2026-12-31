@@ -166,8 +166,7 @@ body {
 .organic   { --material: #3f7a2a; }
 .paper     { --material: #d1207f; }
 .plastic   { --material: #5b1fd6; }
-.other,
-.inorganic { --material: #c92f38; }
+.others    { --material: #c92f38; }
 
 /* Botones */
 

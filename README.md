@@ -26,7 +26,7 @@ This project implements an optimized and lightweight Full-Stack pipeline:
 ---
 
 ### Key Features
-* **10-Class Material Detection:** Accurately recognizes and segregates items into: `cardboard`, `metal`, `inorganic`, `plastic`, `paper`, `glass`, `organic`, `battery`, `can`, and `clothes`.
+* **10-Class Material Detection:** Accurately recognizes and segregates items into: `cardboard`, `metal`, `others`, `plastic`, `paper`, `glass`, `organic`, `battery`, `can`, and `clothes`.
 * **Thread-Safe Architecture:** Implements a Python `threading.Lock` mechanism inside Flask to safely handle concurrent API inference requests without breaking the model state.
 * **Aspect-Ratio Preservation:** Preprocesses images by dynamically computing borders (`cv2.copyMakeBorder`) ensuring the objects do not warp before being resized to 224x224.
 * **Memory-Optimized Pipeline:** Integrates active Python garbage collection (`gc.collect()`) and manual variable deletion after each prediction to prevent memory leaks in cloud deployments like Render.

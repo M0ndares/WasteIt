@@ -21,7 +21,7 @@ CLASS_NAMES = [
     "can",        # latas
     "metal",      # metales
     "organic",    # organicos
-    "other",      # otros
+    "others",     # otros
     "paper",      # papel
     "plastic",    # plasticos
     "clothes"     # ropa
