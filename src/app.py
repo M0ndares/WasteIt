@@ -17,13 +17,13 @@ CORS(app)
 CLASS_NAMES = [
     "battery",    # baterias
     "cardboard",  # carton
-    "plastic",      # cristal
+    "glass",      # cristal
     "can",        # latas
     "metal",      # metales
     "organic",    # organicos
     "others",     # otros
     "paper",      # papel
-    "glass",    # plasticos
+    "plastic",    # plasticos
     "clothes"     # ropa
 ]
 
