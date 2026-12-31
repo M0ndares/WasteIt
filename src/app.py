@@ -190,7 +190,8 @@ def predict():
         confidence = float(np.max(predictions[0]) * 100)
         
         result = CLASS_NAMES[class_idx] if class_idx < len(CLASS_NAMES) else "Unknown"
-        
+        if (confidence < 50)  return jsonify({'class': 'none', 'confidence': None})
+
         return jsonify({
             'class': result,
             'confidence': f"{confidence:.2f}%"
