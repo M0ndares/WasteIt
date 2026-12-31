@@ -47,8 +47,8 @@ DETECTOR_PROMPTS = [  # en inglés, máximo 16
     "wrapper",
     "shoe",
     "cutlery",
-    "clothes",  # solo cuenta si no hay una persona en la foto (ver crop_object)
-    "person"    # nunca se clasifica: sirve para saber si la ropa está puesta
+    "drinking glass",
+    "clothes"  # solo cuenta si no hay ningún otro objeto (ver crop_object)
 ]
 
 # Inicialización de variables para TF Lite
@@ -111,11 +111,10 @@ def crop_object(img):
         app.logger.warning("SAM 3 no disponible: %s (HTTP %s)", type(e).__name__, status)
         return img
 
-    # Con una persona en la foto, la ropa es la que trae puesta: la ignoramos
-    if found.pop("person", []):
-        found.pop("clothes", None)
-
-    boxes = [box for group in found.values() for box in group]
+    # La ropa solo cuenta si no se encontró ningún otro objeto: así la que trae
+    # puesta el usuario no le gana a lo que tiene en la mano
+    clothes = found.pop("clothes", [])
+    boxes = [box for group in found.values() for box in group] or clothes
     if not boxes:
         return None
 
