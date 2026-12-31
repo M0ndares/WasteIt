@@ -158,7 +158,9 @@ body {
 }
 
 .battery   { --material: #0b7f78; }
+.can       { --material: #1b6f9e; }
 .cardboard { --material: #7a3f16; }
+.clothes   { --material: #8c2f6b; }
 .glass     { --material: #2f4fa3; }
 .metal     { --material: #67646f; }
 .organic   { --material: #3f7a2a; }

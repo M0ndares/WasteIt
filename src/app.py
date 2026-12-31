@@ -13,15 +13,18 @@ from tensorflow.lite.python.interpreter import Interpreter as tflite
 app = Flask(__name__)
 CORS(app)
 
+# Mismo orden que las carpetas del entrenamiento (alfabético en español)
 CLASS_NAMES = [
-    "battery",
-    "cardboard",
-    "glass",
-    "metal",
-    "organic",
-    "other",
-    "paper",
-    "plastic"
+    "battery",    # baterias
+    "cardboard",  # carton
+    "glass",      # cristal
+    "can",        # latas
+    "metal",      # metales
+    "organic",    # organicos
+    "other",      # otros
+    "paper",      # papel
+    "plastic",    # plasticos
+    "clothes"     # ropa
 ]
 
 # SAM 3 (en Roboflow) busca estos objetos sin necesitar entrenamiento. Se activa al

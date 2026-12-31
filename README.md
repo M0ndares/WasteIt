@@ -1,6 +1,6 @@
 # WasteIt: Garbage Classifier & Materials Detector
 
-Full-Stack Computer Vision web application designed to detect and classify 8 different types of waste materials in real-time to promote proper recycling.
+Full-Stack Computer Vision web application designed to detect and classify 10 different types of waste materials in real-time to promote proper recycling.
 
 ![WasteIt Project Demo](wasteItReadme.gif)
 
@@ -26,7 +26,7 @@ This project implements an optimized and lightweight Full-Stack pipeline:
 ---
 
 ### Key Features
-* **8-Class Material Detection:** Accurately recognizes and segregates items into: `cardboard`, `metal`, `inorganic`, `plastic`, `paper`, `glass`, `organic`, and `battery`.
+* **10-Class Material Detection:** Accurately recognizes and segregates items into: `cardboard`, `metal`, `inorganic`, `plastic`, `paper`, `glass`, `organic`, `battery`, `can`, and `clothes`.
 * **Thread-Safe Architecture:** Implements a Python `threading.Lock` mechanism inside Flask to safely handle concurrent API inference requests without breaking the model state.
 * **Aspect-Ratio Preservation:** Preprocesses images by dynamically computing borders (`cv2.copyMakeBorder`) ensuring the objects do not warp before being resized to 224x224.
 * **Memory-Optimized Pipeline:** Integrates active Python garbage collection (`gc.collect()`) and manual variable deletion after each prediction to prevent memory leaks in cloud deployments like Render.
