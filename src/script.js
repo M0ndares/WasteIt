@@ -1,4 +1,4 @@
-const interval = 5000;
+const interval = 3000;
 const timer = document.getElementById('timer');
 const video = document.getElementById('video');
 const canvas = document.getElementById('canvas');
@@ -42,7 +42,7 @@ navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } }).then(stre
 
     // 2. Si no está pausado, corre el flujo normal
     if (innterInterval >= 1000) {
-        timer.innerHTML = `La próxima captura será tomada dentro de ${innterInterval/1000} segundos`;
+        timer.innerHTML = `Next shot in ${innterInterval/1000} seconds`;
         innterInterval -= 1000;
     } else {
         timer.innerHTML = 'Prediciendo...';
