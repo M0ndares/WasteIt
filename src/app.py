@@ -17,13 +17,13 @@ CORS(app)
 CLASS_NAMES = [
     "battery",    # baterias
     "cardboard",  # carton
-    "glass",      # cristal
+    "plastic",      # cristal
     "can",        # latas
     "metal",      # metales
     "organic",    # organicos
     "others",     # otros
     "paper",      # papel
-    "plastic",    # plasticos
+    "glass",    # plasticos
     "clothes"     # ropa
 ]
 
@@ -36,7 +36,6 @@ DETECTOR_PROMPTS = [  # en inglés, máximo 16. Sin "clothes": detectaría la ro
     "battery",
     "cardboard",
     "bottle",
-    "jar",
     "container",
     "can",
     "aluminum foil",
@@ -48,7 +47,8 @@ DETECTOR_PROMPTS = [  # en inglés, máximo 16. Sin "clothes": detectaría la ro
     "shoe",
     "cutlery",
     "phone",
-    "pen"
+    "pen",
+    "clothes"
 ]
 
 # Inicialización de variables para TF Lite
