@@ -14,6 +14,7 @@ app = Flask(__name__)
 CORS(app)
 
 # Mismo orden que las carpetas del entrenamiento (alfabético en español)
+THRESHOLD_CONFIDENCE = 50
 CLASS_NAMES = [
     "battery",    # baterias
     "cardboard",  # carton
@@ -190,7 +191,7 @@ def predict():
         confidence = float(np.max(predictions[0]) * 100)
         
         result = CLASS_NAMES[class_idx] if class_idx < len(CLASS_NAMES) else "Unknown"
-        if (confidence < 50)  return jsonify({'class': 'none', 'confidence': None})
+        if (confidence < THRESHOLD_CONFIDENCE)  return jsonify({'class': 'none', 'confidence': None})
 
         return jsonify({
             'class': result,

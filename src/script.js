@@ -80,7 +80,7 @@ navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } }).then(stre
                         resultBox.innerText = "No se detectó ningún objeto";
                     } else {
                         // Mostramos el resultado actualizado
-                        resultBox.innerHTML = `Detected as <span class="${data.class}">${data.class.toUpperCase()}</span> <br> <small>Confianza: ${data.confidence}</small>`;
+                        resultBox.innerHTML = `Detected as <span class="${data.class}">${data.class.toUpperCase()}</span> <br> <small>Confidence: ${data.confidence}</small>`;
                     }
                 })
                 .catch(err => {
