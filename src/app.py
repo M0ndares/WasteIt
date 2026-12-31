@@ -32,10 +32,11 @@ CLASS_NAMES = [
 ROBOFLOW_API_KEY = os.environ.get('ROBOFLOW_API_KEY', '')
 DETECTOR_MIN_CONF = 0.35
 CROP_MARGIN = 0.08  # margen extra alrededor del objeto, en cada lado
-DETECTOR_PROMPTS = [  # en inglés, máximo 16. Sin "clothes": detectaría la ropa del usuario
+DETECTOR_PROMPTS = [  # en inglés, máximo 16
     "battery",
     "cardboard",
     "bottle",
+    "jar",
     "container",
     "can",
     "aluminum foil",
@@ -46,9 +47,8 @@ DETECTOR_PROMPTS = [  # en inglés, máximo 16. Sin "clothes": detectaría la ro
     "wrapper",
     "shoe",
     "cutlery",
-    "phone",
-    "pen",
-    "clothes"
+    "clothes",  # solo cuenta si no hay una persona en la foto (ver crop_object)
+    "person"    # nunca se clasifica: sirve para saber si la ropa está puesta
 ]
 
 # Inicialización de variables para TF Lite
@@ -97,19 +97,25 @@ def crop_object(img):
         response.raise_for_status()
 
         # Cada objeto trae uno o más polígonos; los convertimos en una caja
-        boxes = []
-        for prompt_result in response.json()['prompt_results']:
+        found = {}
+        for i, prompt_result in enumerate(response.json()['prompt_results']):
+            boxes = found.setdefault(DETECTOR_PROMPTS[prompt_result.get('prompt_index', i)], [])
             for prediction in prompt_result['predictions']:
                 points = [point for polygon in prediction['masks'] for point in polygon]
                 if points:
                     xs, ys = zip(*points)
                     boxes.append((min(xs), min(ys), max(xs), max(ys)))
-    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as e:
         # Si SAM 3 falla, clasificamos la foto completa
         status = getattr(getattr(e, 'response', None), 'status_code', None)
         app.logger.warning("SAM 3 no disponible: %s (HTTP %s)", type(e).__name__, status)
         return img
 
+    # Con una persona en la foto, la ropa es la que trae puesta: la ignoramos
+    if found.pop("person", []):
+        found.pop("clothes", None)
+
+    boxes = [box for group in found.values() for box in group]
     if not boxes:
         return None
 
